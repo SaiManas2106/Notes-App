@@ -1,0 +1,20 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: notes-app
+resources:
+  - namespace.yaml
+  - secrets.yaml
+  - postgres-statefulset.yaml
+  - auth-deployment.yaml
+  - notes-deployment.yaml
+  - web-deployment.yaml
+images:
+  - name: notes-auth
+    newName: docker.io/saimanas045/notes-auth
+    newTag: "1.0.0"
+  - name: notes-service
+    newName: docker.io/saimanas045/notes-service
+    newTag: "1.0.0"
+  - name: notes-web
+    newName: docker.io/saimanas045/notes-web
+    newTag: "1.0.3"
